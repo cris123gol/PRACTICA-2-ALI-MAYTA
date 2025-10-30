@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Encuestas{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-3">Listado de encuestas</h2>
+
+  <a href="{{ url_for('crear_encuesta') }}" class="btn btn-success mb-3">➕ Crear nueva encuesta</a>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="alert-container">
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endwith %}
+
+  {% if encuestas %}
+  <table class="table table-bordered table-hover align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th class="text-center" style="width: 15%;">Título</th>
+        <th class="text-center" style="width: 35%;">Descripción</th>
+        <th class="text-center" style="width: 30%;">Fecha de creación</th>
+        <th class="text-center" style="width: 20%;">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for encuesta in encuestas %}
+      <tr>
+        <td>{{ encuesta.titulo }}</td>
+        <td>{{ encuesta.descripcion }}</td>
+        <td>{{ encuesta.fecha_creacion }}</td>
+        <td class="text-center">
+          <div class="btn-group" role="group">
+            <a href="{{ url_for('agregar_preguntas', id=encuesta.id) }}" class="btn btn-info btn-sm" title="Agregar preguntas">📝</a>
+            <a href="{{ url_for('responder', id=encuesta.id) }}" class="btn btn-primary btn-sm" title="Responder">🗳️</a>
+            <a href="{{ url_for('resultados', id=encuesta.id) }}" class="btn btn-success btn-sm" title="Ver resultados">📊</a>
+            <a href="{{ url_for('editar_encuesta', id=encuesta.id) }}" class="btn btn-warning btn-sm" title="Editar encuesta">✏️</a>
+            <a href="{{ url_for('eliminar_encuesta', id=encuesta.id) }}" class="btn btn-danger btn-sm" title="Eliminar encuesta" onclick="return confirm('¿Seguro que deseas eliminar esta encuesta?')">🗑️</a>
+            <a href="{{ url_for('exportar_pdf', id=encuesta.id) }}" class="btn btn-secondary btn-sm" title="Exportar respuestas en PDF">📄</a>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="alert alert-info mt-4" role="alert">
+    No hay encuestas creadas todavía. ¡Crea una para comenzar!
+  </div>
+  {% endif %}
+</div>
+
+<style>
+  .btn-group .btn {
+    margin-right: 4px;
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Agregar Preguntas a: {{ encuesta['titulo'] }}</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Texto de la pregunta</label>
+        <input class="form-control" type="text" name="texto_pregunta" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Tipo</label>
+        <select class="form-select" name="tipo">
+            <option value="numerico">Numérico</option>
+            <option value="texto">Texto</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Agregar</button>
+</form>
+
+<h3 class="mt-4">Preguntas actuales</h3>
+<ul class="list-group">
+    {% for p in preguntas %}
+    <li class="list-group-item">{{ p['texto_pregunta'] }} ({{ p['tipo'] }})</li>
+    {% endfor %}
+</ul>
+{% endblock %}

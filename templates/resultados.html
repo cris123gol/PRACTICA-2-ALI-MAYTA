@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Resultados de: {{ encuesta['titulo'] }}</h2>
+<table class="table table-bordered">
+    <tr>
+        <th>Pregunta</th>
+        <th>Promedio (numérico)</th>
+        <th>Total de respuestas</th>
+    </tr>
+    {% for r in resultados %}
+    <tr>
+        <td>{{ r['pregunta'] }}</td>
+        <td>{{ r['promedio']|default("N/A") }}</td>
+        <td>{{ r['total'] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<a href="{{ url_for('index') }}" class="btn btn-secondary">Volver</a>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Responder Encuesta: {{ encuesta['titulo'] }}</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input class="form-control" type="text" name="nombre" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Correo</label>
+        <input class="form-control" type="email" name="correo" required>
+    </div>
+    {% for p in preguntas %}
+    <div class="mb-3">
+        <label class="form-label">{{ p['texto_pregunta'] }}</label>
+        {% if p['tipo'] == 'numerico' %}
+        <input class="form-control" type="number" name="valor_{{ p['id'] }}" required>
+        {% else %}
+        <textarea class="form-control" name="pregunta_{{ p['id'] }}" required></textarea>
+        {% endif %}
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-success">Enviar</button>
+</form>
+{% endblock %}
